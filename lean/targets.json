@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200014-0B6A-NoncommutativeArithmeticGeometricMeanEqualCountAndOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the set of all permutations of $\\{1,\\ldots,n\\}$, and let $\\|B\\|_2=\\sup_{\\|x\\|_2=1}\\|Bx\\|_2$ be the spectral norm induced by the Euclidean vector norm. Does the following inequality hold for every family in the assumptions?\n\n$$\n\\left\\|\\frac{1}{n!}\\sum_{\\sigma=(\\sigma_1,\\ldots,\\sigma_n)\\in S_n}\n A_{\\sigma_n}A_{\\sigma_{n-1}}\\cdots A_{\\sigma_1}\\right\\|_2\n \\ \\le\\ \n \\left\\|\\left(\\frac{1}{n}\\sum_{i=1}^n A_i\\right)^{n}\\right\\|_2.\n$$",
+          "title": "The Recht–Ré matrix mean conjecture with equal matrix count and order",
+          "value": "The conjecture compares the spectral norm of the mean of ordered matrix products obtained by sampling the factors without replacement with that obtained by sampling the same number of factors independently with replacement."
+        },
+        "zh": {
+          "statement": "记 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，记 $\\|B\\|_2=\\sup_{\\|x\\|_2=1}\\|Bx\\|_2$ 为由欧几里得向量范数诱导的谱范数。对满足下列假设的任意矩阵族，是否总有\n\n$$\n\\left\\|\\frac{1}{n!}\\sum_{\\sigma=(\\sigma_1,\\ldots,\\sigma_n)\\in S_n}\n A_{\\sigma_n}A_{\\sigma_{n-1}}\\cdots A_{\\sigma_1}\\right\\|_2\n \\ \\le\\ \n \\left\\|\\left(\\frac{1}{n}\\sum_{i=1}^n A_i\\right)^{n}\\right\\|_2.\n$$",
+          "title": "矩阵个数等于矩阵阶数时的 Recht–Ré 矩阵均值猜想",
+          "value": "这一猜想比较两种有序矩阵乘积的平均值的谱范数。第一种对各因子无放回抽样，第二种独立有放回地抽取相同数量的因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Recht",
+          "Christopher Ré"
+        ],
+        "locator": "Equation Thirty-Six in Section Three, subsection Three, on PDF page nineteen of the third arXiv version of Sun, Luo, and Ye. The notation for the spectral norm is on page seven and the permutation set is defined in Equation Four on page eight.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Recht and Christopher Ré proposed the noncommutative arithmetic-geometric mean conjecture. Ruoyu Sun, Zhi-Quan Luo, and Yinyu Ye state the equal-count and dimension case and credit Recht and Ré in reference thirty-seven.",
+        "revision": "76d024e073f47ec2eb087498a2cc49ec280b442a",
+        "sha256": "7648136234f4687c1b1e23329ab157ca519e421ae90f0f004a3ca45e2f0c8a2f"
+      },
+      "state": "preparing",
+      "target_digest": "b79d459b1b36c01cd075acbda9d60f26fa4b081b6555ec42dbbd8d7367fab1f6"
+    }
+  }
 }
