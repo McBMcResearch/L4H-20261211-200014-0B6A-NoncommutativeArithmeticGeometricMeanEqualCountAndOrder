@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is included and gives one factor with a single permutation. Order zero is excluded.",
+      "clause": "positive-count-and-order",
+      "conclusion": "The norm comparison remains universal over the families of every allowed positive order.",
+      "definitions": "The same finite type supplies the factor indices and both real matrix axes, so order and count agree.",
+      "dependencies": "Finite index types, real matrices, and the natural number order come from Mathlib.",
+      "hypotheses": "The strict positivity premise excludes zero and permits each other natural number as a matrix order.",
+      "nonvacuity": "For each allowed order the family whose factors are all zero realizes the matrix domain.",
+      "quantifiers": "For every natural number with positive value the proposition quantifies over all families indexed by that number.",
+      "scope_and_credit": "Sun, Luo, and Ye explicitly impose equal count and order in their statement of the Recht and Ré conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and singular positive semidefinite matrices meet the premise, including the zero matrix at order one.",
+      "clause": "positive-semidefinite-factors",
+      "conclusion": "The factor premise applies to the full family used in both sides of the comparison.",
+      "definitions": "For real matrices positive semidefiniteness includes symmetry and nonnegative values of the associated quadratic form.",
+      "dependencies": "The Mathlib matrix predicate gives the real specialization of Hermitian positive semidefiniteness.",
+      "hypotheses": "Each factor is a real square matrix satisfying positive semidefiniteness, with no requirement of invertibility.",
+      "nonvacuity": "Every positive order admits a family of identity matrices, which are real symmetric and positive semidefinite.",
+      "quantifiers": "The premise is imposed at every factor index inside the universal quantification over matrix families.",
+      "scope_and_credit": "Equation Thirty-Six allows arbitrary positive semidefinite factors. The projection question has its own hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count one the sole word is the sole factor. Families with repeated entries still sum over index permutations.",
+      "clause": "all-permutations-and-ordered-mean",
+      "conclusion": "The uniformly averaged product is the matrix to which the spectral norm is applied on the left.",
+      "definitions": "The univ sum uses every bijection, then reverses the list of factors so its first indexed entry occurs on the right.",
+      "dependencies": "The finite type of permutations and list product are provided by Mathlib and multiply in the listed order.",
+      "hypotheses": "The factor count is positive, the matrices share a common order, and their ordered products are defined.",
+      "nonvacuity": "The identity permutation is present for every allowed count and the real factorial denominator is nonzero.",
+      "quantifiers": "Each permutation of the finite index type appears in the sum with the same weight.",
+      "scope_and_credit": "This is the full permutation mean in Equation Thirty-Six and uses the permutation convention in Equation Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the construction gives absolute value. Zero matrices have norm zero in all allowed orders.",
+      "clause": "euclidean-induced-spectral-norm",
+      "conclusion": "Both matrices in the inequality are evaluated using the same induced operator norm.",
+      "definitions": "The vector norm is the square root of the sum of coordinate squares. Matrix action is multiplication of a column vector.",
+      "dependencies": "Mathlib supplies matrix vector multiplication, square root, and the real supremum used by the definition.",
+      "hypotheses": "Positive order makes the unit sphere nonempty and finite dimensionality bounds each set of output lengths.",
+      "nonvacuity": "Any coordinate unit vector witnesses that the set inside the supremum is nonempty.",
+      "quantifiers": "For each matrix the supremum ranges over the output lengths obtained from all real unit input vectors.",
+      "scope_and_credit": "The authors specify the spectral norm in their notation section. The unit sphere realizes that norm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count one the mean equals the only factor and exponent one preserves that matrix.",
+      "clause": "power-of-the-arithmetic-mean",
+      "conclusion": "The right side is the spectral norm applied after taking the matrix power of the arithmetic mean.",
+      "definitions": "The inverse real cast of the count scales the matrix sum. The exponent uses matrix multiplication.",
+      "dependencies": "Mathlib supplies additive matrix sums, scalar multiplication, and the natural power of a square matrix.",
+      "hypotheses": "The common square order permits matrix powers and positivity makes the scalar denominator nonzero.",
+      "nonvacuity": "For a family of identities the arithmetic mean and its power are both the identity.",
+      "quantifiers": "The mean sums every factor once and its exponent is the positive integer indexing the family.",
+      "scope_and_credit": "The right side follows Equation Thirty-Six and expresses the mean over independent draws with replacement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count one and constant families give equality and are included by the non-strict comparison.",
+      "clause": "universal-norm-comparison",
+      "conclusion": "The real non-strict inequality places the permutation mean norm on the left and the arithmetic mean power norm on the right.",
+      "definitions": "The left side measures the mean of the full permutation words and the right measures the powered arithmetic mean.",
+      "dependencies": "The definitions are local to the target and the comparison uses Mathlib's usual real order.",
+      "hypotheses": "All factors are real symmetric positive semidefinite of the same order as the number of factors.",
+      "nonvacuity": "For any positive order a constant family of identity matrices makes both norm expressions equal to one.",
+      "quantifiers": "The comparison is required for every positive order and every matrix family satisfying the stated factor premise.",
+      "scope_and_credit": "The target matches the displayed specialization by Sun, Luo, and Ye of the first Recht and Ré conjectural comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c3507435ed2e5ba312854b691af79709bc8728f37407b0bf04515b2d71d0cc5",
+  "repository": "lean4human/L4H-20261211-200014-0B6A-NoncommutativeArithmeticGeometricMeanEqualCountAndOrder",
+  "reviewer_operation": "site-review-NQHcMC07sPj5Ha1-qeB9S4cTt5Yw-ygx87-99CSLBig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source introduces a full permutation mean and compares its Euclidean induced norm with the norm of a power of the arithmetic mean. The source statement used here fixes the matrix count, order, and product length to the same positive number. The audit covers the real domain, factor assumptions, both averages, the direction and placement of both norms, and the universal comparison. This is the exact case stated by Sun, Luo, and Ye in Equation Thirty-Six with attribution to the original full product question of Recht and Ré.",
+  "source_digest": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827",
+  "target_id": "proposition"
+}

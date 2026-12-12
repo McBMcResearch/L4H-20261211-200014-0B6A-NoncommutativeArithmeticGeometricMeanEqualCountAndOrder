@@ -24,6 +24,30 @@
           "value": "这一猜想比较两种有序矩阵乘积的平均值的谱范数。第一种对各因子无放回抽样，第二种独立有放回地抽取相同数量的因子。"
         }
       },
+      "review": {
+        "boundary_cases": "With one matrix both means are that matrix and the comparison is equality. Positive order excludes zero denominators and the empty unit sphere. Singular and zero matrices are allowed.",
+        "correspondence": {
+          "conclusion": "The right-hand matrix is the arithmetic mean raised to the power whose exponent is the factor count. Its spectral norm bounds the spectral norm of the permutation mean from above.",
+          "correspondence": "Finite reindexing replaces the paper's one-based indices by finite types of the same size. The reversed list product places the first permutation entry on the right. The cast inverses preserve the scalar weights.",
+          "definitions": "The arithmetic mean is the pointwise matrix sum divided by the factor count. The permutation mean averages the full ordered words over all index permutations. The spectral norm is the supremum of output Euclidean norms over unit inputs.",
+          "hypotheses": "The statement quantifies over all positive integer counts and all families of real symmetric positive semidefinite matrices of that common order. The Lean domain and the quantified positive semidefinite predicate impose those conditions.",
+          "reviewer": "site-review-NQHcMC07sPj5Ha1-qeB9S4cTt5Yw-ygx87-99CSLBig",
+          "scope": "The source statement for this registration is the displayed equal count, order, and product length case. The parent paper also allows independent matrix order and states a separate conjecture for quadratic products.",
+          "source_statement": "The introduction of Recht and Ré poses the spectral norm comparison for full permutation products. Sun, Luo, and Ye state the equal count and order specialization in Equation Thirty-Six of Section Three, subsection Three."
+        },
+        "dependencies": "The target imports Mathlib and uses finite sums, permutations, list products, matrix multiplication, real square roots, and real suprema. Its statement has no dependency on a prior solution.",
+        "domains": "Each matrix acts on a finite real Euclidean coordinate space. The same positive natural number indexes both the factors and the two matrix axes.",
+        "evidence": {
+          "audit_sha256": "c7a782cb571843f9153ff0f5d19a335f9591953df722a3151638474c5d444779",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c3507435ed2e5ba312854b691af79709bc8728f37407b0bf04515b2d71d0cc5"
+        },
+        "nonvacuity": "A family of zero matrices or identity matrices satisfies the hypotheses at every positive order. A coordinate basis vector gives a unit input and the image norms are bounded by finite dimensionality.",
+        "preparer": "site-publication-c54d59b27dee84faa1a8d864b1baf6a9b4252481",
+        "reviewer": "site-review-NQHcMC07sPj5Ha1-qeB9S4cTt5Yw-ygx87-99CSLBig",
+        "source_sha256": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827",
+        "target_digest": "b79d459b1b36c01cd075acbda9d60f26fa4b081b6555ec42dbbd8d7367fab1f6"
+      },
       "source": {
         "authors": [
           "Benjamin Recht",
@@ -35,7 +59,7 @@
         "revision": "c54d59b27dee84faa1a8d864b1baf6a9b4252481",
         "sha256": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b79d459b1b36c01cd075acbda9d60f26fa4b081b6555ec42dbbd8d7367fab1f6"
     }
   }
