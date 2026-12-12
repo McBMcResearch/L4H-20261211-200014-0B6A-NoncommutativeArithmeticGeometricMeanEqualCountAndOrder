@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive integer. Let $A_1,\\ldots,A_n\\in\\mathbb{R}^{n\\times n}$ be real symmetric positive semidefinite matrices.",
+      "id": "positive-count-and-order",
+      "lean_fragment": "  ∀ (n : ℕ) (A : Fin n → Matrix (Fin n) (Fin n) ℝ),\n    0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_1,\\ldots,A_n\\in\\mathbb{R}^{n\\times n}$ be real symmetric positive semidefinite matrices.",
+      "id": "positive-semidefinite-factors",
+      "lean_fragment": "  ∀ (n : ℕ) (A : Fin n → Matrix (Fin n) (Fin n) ℝ),\n    0 < n →\n    (∀ i, (A i).PosSemidef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left\\|\\frac{1}{n!}\\sum_{\\sigma=(\\sigma_1,\\ldots,\\sigma_n)\\in S_n}\n A_{\\sigma_n}A_{\\sigma_{n-1}}\\cdots A_{\\sigma_1}\\right\\|_2",
+      "id": "all-permutations-and-ordered-mean",
+      "lean_fragment": "    let permutationMean : Matrix (Fin n) (Fin n) ℝ :=\n      ((n.factorial : ℝ)⁻¹) •\n        Finset.univ.sum (fun σ : Equiv.Perm (Fin n) =>\n          (List.ofFn (fun i => A (σ i))).reverse.prod)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\|B\\|_2=\\sup_{\\|x\\|_2=1}\\|Bx\\|_2$ be the spectral norm induced by the Euclidean vector norm.",
+      "id": "euclidean-induced-spectral-norm",
+      "lean_fragment": "    let euclideanNorm (x : Fin n → ℝ) : ℝ :=\n      Real.sqrt (Finset.univ.sum (fun i : Fin n => (x i) ^ 2))\n    let spectralNorm (B : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n      sSup {r : ℝ | ∃ x : Fin n → ℝ,\n        euclideanNorm x = 1 ∧ r = euclideanNorm (Matrix.mulVec B x)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " \\left\\|\\left(\\frac{1}{n}\\sum_{i=1}^n A_i\\right)^{n}\\right\\|_2.",
+      "id": "power-of-the-arithmetic-mean",
+      "lean_fragment": "    let arithmeticMean : Matrix (Fin n) (Fin n) ℝ :=\n      ((n : ℝ)⁻¹) • Finset.univ.sum A\n    let permutationMean : Matrix (Fin n) (Fin n) ℝ :=\n      ((n.factorial : ℝ)⁻¹) •\n        Finset.univ.sum (fun σ : Equiv.Perm (Fin n) =>\n          (List.ofFn (fun i => A (σ i))).reverse.prod)\n    let euclideanNorm (x : Fin n → ℝ) : ℝ :=\n      Real.sqrt (Finset.univ.sum (fun i : Fin n => (x i) ^ 2))\n    let spectralNorm (B : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n      sSup {r : ℝ | ∃ x : Fin n → ℝ,\n        euclideanNorm x = 1 ∧ r = euclideanNorm (Matrix.mulVec B x)}\n    spectralNorm permutationMean ≤ spectralNorm (arithmeticMean ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_n$ be the set of all permutations of $\\{1,\\ldots,n\\}$, and let $\\|B\\|_2=\\sup_{\\|x\\|_2=1}\\|Bx\\|_2$ be the spectral norm induced by the Euclidean vector norm. Does the following inequality hold for every family in the assumptions?\n\n$$\n\\left\\|\\frac{1}{n!}\\sum_{\\sigma=(\\sigma_1,\\ldots,\\sigma_n)\\in S_n}\n A_{\\sigma_n}A_{\\sigma_{n-1}}\\cdots A_{\\sigma_1}\\right\\|_2\n \\ \\le\\ \n \\left\\|\\left(\\frac{1}{n}\\sum_{i=1}^n A_i\\right)^{n}\\right\\|_2.\n$$",
+      "id": "universal-norm-comparison",
+      "lean_fragment": "    spectralNorm permutationMean ≤ spectralNorm (arithmeticMean ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c54d59b27dee84faa1a8d864b1baf6a9b4252481",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement covers the full product with the same number of factors as the order of each real matrix. It specifies the uniformly averaged ordered products and compares their spectral norm with that of the powered arithmetic mean.",
+      "credit": "Benjamin Recht and Christopher Ré proposed the conjecture in 2012. Ruoyu Sun, Zhi-Quan Luo, and Yinyu Ye explicitly state the equal count and order case. Zehua Lai and Lek-Heng Lim later disprove the full product inequality. Their result covers equal count and order by extending the factors with zero blocks and adjoining scaled identities.",
+      "motivation": "The conjecture asks whether sampling matrix factors without replacement gives an expected ordered product with smaller or equal spectral norm than independent sampling with replacement. This comparison arises in the study of randomized optimization.",
+      "statement": "Let $S_n$ be the set of all permutations of $\\{1,\\ldots,n\\}$, and let $\\|B\\|_2=\\sup_{\\|x\\|_2=1}\\|Bx\\|_2$ be the spectral norm induced by the Euclidean vector norm. Does the following inequality hold for every family in the assumptions?\n\n$$\n\\left\\|\\frac{1}{n!}\\sum_{\\sigma=(\\sigma_1,\\ldots,\\sigma_n)\\in S_n}\n A_{\\sigma_n}A_{\\sigma_{n-1}}\\cdots A_{\\sigma_1}\\right\\|_2\n \\ \\le\\ \n \\left\\|\\left(\\frac{1}{n}\\sum_{i=1}^n A_i\\right)^{n}\\right\\|_2.\n$$",
+      "title": "The Recht–Ré noncommutative arithmetic–geometric mean conjecture for equal matrix count and order"
+    },
+    "zh": {
+      "contribution": "形式化固定了全长乘积且矩阵个数与阶数相等的情形。它明确规定对全体排列等权平均，并将所得矩阵的谱范数与算术平均矩阵乘方后的谱范数作比较。",
+      "credit": "Benjamin Recht 和 Christopher Ré 于二〇一二年提出猜想。Ruoyu Sun、Zhi-Quan Luo 与 Yinyu Ye 明确写出了矩阵个数等于阶数的情形。Zehua Lai 与 Lek-Heng Lim 后来否证了全长乘积不等式。将反例因子用零块嵌入并加入适当缩放的单位矩阵，可得到个数与阶数相等的反例。",
+      "motivation": "这一猜想来自随机优化中的抽样比较。它问先对有序矩阵乘积取平均，再取谱范数时，无放回抽样所得的结果是否总不超过独立有放回抽样所得的结果。",
+      "statement": "记 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，记 $\\|B\\|_2=\\sup_{\\|x\\|_2=1}\\|Bx\\|_2$ 为由欧几里得向量范数诱导的谱范数。对满足下列假设的任意矩阵族，是否总有\n\n$$\n\\left\\|\\frac{1}{n!}\\sum_{\\sigma=(\\sigma_1,\\ldots,\\sigma_n)\\in S_n}\n A_{\\sigma_n}A_{\\sigma_{n-1}}\\cdots A_{\\sigma_1}\\right\\|_2\n \\ \\le\\ \n \\left\\|\\left(\\frac{1}{n}\\sum_{i=1}^n A_i\\right)^{n}\\right\\|_2.\n$$",
+      "title": "矩阵个数等于矩阵阶数时的 Recht–Ré 非交换算术平均与几何平均不等式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200014-0B6A-NoncommutativeArithmeticGeometricMeanEqualCountAndOrder",
+  "review_scope": {
+    "boundary_cases": "With one matrix both means are that matrix and the comparison is equality. Positive order excludes zero denominators and the empty unit sphere. Singular and zero matrices are allowed.",
+    "correspondence": {
+      "conclusion": "The right-hand matrix is the arithmetic mean raised to the power whose exponent is the factor count. Its spectral norm bounds the spectral norm of the permutation mean from above.",
+      "correspondence": "Finite reindexing replaces the paper's one-based indices by finite types of the same size. The reversed list product places the first permutation entry on the right. The cast inverses preserve the scalar weights.",
+      "definitions": "The arithmetic mean is the pointwise matrix sum divided by the factor count. The permutation mean averages the full ordered words over all index permutations. The spectral norm is the supremum of output Euclidean norms over unit inputs.",
+      "hypotheses": "The statement quantifies over all positive integer counts and all families of real symmetric positive semidefinite matrices of that common order. The Lean domain and the quantified positive semidefinite predicate impose those conditions.",
+      "reviewer": "site-review-NQHcMC07sPj5Ha1-qeB9S4cTt5Yw-ygx87-99CSLBig",
+      "scope": "The source statement for this registration is the displayed equal count, order, and product length case. The parent paper also allows independent matrix order and states a separate conjecture for quadratic products.",
+      "source_statement": "The introduction of Recht and Ré poses the spectral norm comparison for full permutation products. Sun, Luo, and Ye state the equal count and order specialization in Equation Thirty-Six of Section Three, subsection Three."
+    },
+    "dependencies": "The target imports Mathlib and uses finite sums, permutations, list products, matrix multiplication, real square roots, and real suprema. Its statement has no dependency on a prior solution.",
+    "domains": "Each matrix acts on a finite real Euclidean coordinate space. The same positive natural number indexes both the factors and the two matrix axes.",
+    "nonvacuity": "A family of zero matrices or identity matrices satisfies the hypotheses at every positive order. A coordinate basis vector gives a unit input and the image norms are bounded by finite dimensionality.",
+    "preparer": "site-publication-c54d59b27dee84faa1a8d864b1baf6a9b4252481",
+    "reviewer": "site-review-NQHcMC07sPj5Ha1-qeB9S4cTt5Yw-ygx87-99CSLBig",
+    "source_sha256": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827",
+    "target_digest": "b79d459b1b36c01cd075acbda9d60f26fa4b081b6555ec42dbbd8d7367fab1f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Recht",
+      "Christopher Ré"
+    ],
+    "locator": "Equation Thirty-Six in Section Three, subsection Three, on PDF page nineteen of the third arXiv version of Sun, Luo, and Ye. The notation for the spectral norm is on page seven and the permutation set is defined in Equation Four on page eight.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Recht and Christopher Ré proposed the noncommutative arithmetic-geometric mean conjecture. Ruoyu Sun, Zhi-Quan Luo, and Yinyu Ye state the equal-count and dimension case and credit Recht and Ré in reference thirty-seven.",
+    "revision": "c54d59b27dee84faa1a8d864b1baf6a9b4252481",
+    "sha256": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827"
+  },
+  "source_digest": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827",
+  "sources": {
+    "README.md": {
+      "sha256": "88155e86629c8678991c7899632f4168fe04856946c89ef71b7456e375d07827"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (A : Fin n → Matrix (Fin n) (Fin n) ℝ),\n    0 < n →\n    (∀ i, (A i).PosSemidef) →\n    let arithmeticMean : Matrix (Fin n) (Fin n) ℝ :=\n      ((n : ℝ)⁻¹) • Finset.univ.sum A\n    let permutationMean : Matrix (Fin n) (Fin n) ℝ :=\n      ((n.factorial : ℝ)⁻¹) •\n        Finset.univ.sum (fun σ : Equiv.Perm (Fin n) =>\n          (List.ofFn (fun i => A (σ i))).reverse.prod)\n    let euclideanNorm (x : Fin n → ℝ) : ℝ :=\n      Real.sqrt (Finset.univ.sum (fun i : Fin n => (x i) ^ 2))\n    let spectralNorm (B : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n      sSup {r : ℝ | ∃ x : Fin n → ℝ,\n        euclideanNorm x = 1 ∧ r = euclideanNorm (Matrix.mulVec B x)}\n    spectralNorm permutationMean ≤ spectralNorm (arithmeticMean ^ n)\n",
+    "state": "preparing",
+    "target_digest": "b79d459b1b36c01cd075acbda9d60f26fa4b081b6555ec42dbbd8d7367fab1f6"
+  },
+  "target_id": "proposition"
+}
